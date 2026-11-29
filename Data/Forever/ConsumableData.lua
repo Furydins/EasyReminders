@@ -88,7 +88,7 @@ EasyReminders.Data.Consumables = {
 
     [20007] = {["itemID"] = 20007, ["buffID"] = 24363, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Mageblood Elixir
     [21546] = {["itemID"] = 21546, ["buffID"] = 1310077, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Elixir of Holy Power
-    [246948] = {["itemID"] = 246948, ["buffID"] = 13038, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Distilled Firewater
+    [246948] = {["itemID"] = 246948, ["buffID"] = 17038, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Distilled Firewater
     [250329] = {["itemID"] = 250329, ["buffID"] = 1250920, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Elixir of the Phalanx
 
     -- Scrolls
@@ -109,10 +109,10 @@ EasyReminders.Data.Consumables = {
 
     [275069] = {["itemID"] = 275069, ["buffID"] = 1296202, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Rat Familar
 
-    [1180] = {["itemID"] = 1180, ["buffID"] = 8099, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina
-    [1711] = {["itemID"] = 1711, ["buffID"] = 8100, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina II
-    [4422] = {["itemID"] = 4422, ["buffID"] = 8101, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina III
-    [10307] = {["itemID"] = 10307, ["buffID"] = 12178, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina IV
+    [1180] = {["itemID"] = 1180, ["buffID"] = 8099, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina
+    [1711] = {["itemID"] = 1711, ["buffID"] = 8100, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina II
+    [4422] = {["itemID"] = 4422, ["buffID"] = 8101, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina III
+    [10307] = {["itemID"] = 10307, ["buffID"] = 12178, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina IV
 
     [3012] = {["itemID"] = 3012, ["buffID"] = 8115, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Agility
     [1477] = {["itemID"] = 1477, ["buffID"] = 8116, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Agility II

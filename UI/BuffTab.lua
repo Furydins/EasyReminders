@@ -39,6 +39,14 @@ function BuffTab:Create(mainFrame, container)
 
 end
 
+local function CanShowSpell(spellId)
+    return C_SpellBook.IsSpellInSpellBook(spellId) or 
+            EasyReminders.charDB.buff[spellId].outside or 
+            EasyReminders.charDB.buff[spellId].delve or
+            EasyReminders.charDB.buff[spellId].dungeon or
+            EasyReminders.charDB.buff[spellId].raid
+end
+
 function BuffTab:RebuildScrollBox()
   local scrollBox = BuffTab.ScrollBox
   scrollBox:ReleaseChildren()
@@ -47,7 +55,7 @@ function BuffTab:RebuildScrollBox()
   local entries = {}
 
   for key, data in pairs(EasyReminders.BuffCache)  do
-    if (not data.class and  C_SpellBook.IsSpellInSpellBook(data.buffID)) or data.class == class then
+    if (not data.class and CanShowSpell(data.buffID)) or data.class == class then
 
       local spellInfo = C_Spell.GetSpellInfo(data.buffID)
       local buffName = (spellInfo and spellInfo.name) or L["Loading..."]
