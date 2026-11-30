@@ -74,6 +74,9 @@ function EasyReminders:OnInitialize()
     EasyReminders.charDB.filterHolidays = EasyReminders.charDB.filterHolidays or {["MAJOR"] = true, ["MICRO"] = true, ["BRAWL"] = true, ["TIMEWALKING"] = true, ["SKYRIDING"] = true, ["OTHER"] = true}
     EasyReminders.charDB.shoppingNotifications = EasyReminders.charDB.shoppingNotifications or {["LOGIN"] = false, ["INSTANCE_EXIT"] = false, ["ON_USE"] = true, ["NEAR_AH"] = false}
 
+    EasyReminders.charDB.rerollKey = EasyReminders.charDB.rerollKey or false
+
+
     if EasyReminders.globalDB.enabled == nil then
         EasyReminders.globalDB.enable = true
     end
@@ -195,6 +198,7 @@ function EasyReminders:OnInitialize()
     local _, id = EasyReminders.AceConfigDialog:AddToBlizOptions("EasyReminders", "EasyReminders")
     EasyReminders.optionsPage = id or "EasyReminders"
 
+
 end
 
 function EasyReminders:OpenGUI(msg)
@@ -224,15 +228,21 @@ function EasyReminders:RegisterEvents()
     f:RegisterEvent("ZONE_CHANGED_INDOORS")
     f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     f:RegisterEvent("PLAYER_ENTERING_BATTLEGROUND")
+    f:RegisterEvent("CHALLENGE_MODE_COMPLETED")
     f:SetScript("OnEvent", EasyReminders.EventHandler)
 end
 
 function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
     if "PLAYER_ENTERING_WORLD" == event then
         local newInInstance = _G.IsInInstance()
-        local _, instanceType = _G.GetInstanceInfo()
+        local _, instanceType,_ ,_,_,_,instanceID = _G.GetInstanceInfo()
     
         if newInInstance and ("interior" == instanceType or "neighborhood" == instanceType) then
+            newInInstance = false
+        end
+        if instanceID == 1158 or instanceID == 1159 or instanceID == 1160 
+            or instanceID == 1131 or instanceID == 1152 or instanceID == 1153 or
+            instanceID == 1154 or instanceID == 1130 then -- Exclude Garrison exits
             newInInstance = false
         end
         if arg1 or arg2 then
@@ -273,6 +283,8 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
             EasyReminders:CheckBuffs("ZONE_CHANGE")
         end
         inInstance = newInInstance
+    elseif "CHALLENGE_MODE_COMPLETED" == event then
+        EasyReminders.MiscCheck:CheckReroll()
     end
 end
 
