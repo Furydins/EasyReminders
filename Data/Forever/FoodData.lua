@@ -129,6 +129,15 @@ EasyReminders.Data.Food = {
     [20452] = {["itemID"] = 20452,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Smoked Desert Dumplings
     [21023] = {["itemID"] = 21023,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Dirge's Kickin' Chimaerok Chops
     [21027] = {["itemID"] = 21027,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Smoked Sagefish
+
+    [21217] = {["itemID"] = 21217,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Sagefish Delight
+    [238637] = {["itemID"] = 238637,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, --Prowler Stake
+    [238638] = {["itemID"] = 238638,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Fillet o' Flank
+    [238639] = {["itemID"] = 238639,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Sunrise Omelette
+    [238641] = {["itemID"] = 238641,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Specklefin feast
+
+    [238642] = {["itemID"] = 238642,  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Grand Lobster Banquet
+   
    
 }
 
