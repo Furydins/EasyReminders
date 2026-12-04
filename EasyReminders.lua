@@ -76,7 +76,7 @@ function EasyReminders:OnInitialize()
 
     EasyReminders.charDB.rerollKey = EasyReminders.charDB.rerollKey or false
 
-     EasyReminders.charDB.specs = EasyReminders.charDB.specs or {}
+    EasyReminders.charDB.locations = EasyReminders.charDB.locations or {}
 
 
     if EasyReminders.globalDB.enabled == nil then
@@ -226,8 +226,6 @@ function EasyReminders:RegisterEvents()
     f:RegisterEvent("BAG_UPDATE_DELAYED")
     f:RegisterEvent("PLAYER_ENTERING_WORLD")
     f:RegisterEvent("UNIT_AURA")
-    f:RegisterEvent("ZONE_CHANGED")
-    f:RegisterEvent("ZONE_CHANGED_INDOORS")
     f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     f:RegisterEvent("PLAYER_ENTERING_BATTLEGROUND")
     f:RegisterEvent("CHALLENGE_MODE_COMPLETED")
@@ -249,6 +247,7 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
         end
         if arg1 or arg2 then
             EasyReminders:CheckBuffs("LOGIN")
+            EasyReminders.MiscCheck:CheckSpecialization(true)
         elseif not newInInstance and inInstance then -- TODO: Exclude Garrison and hosue exits!
             EasyReminders:CheckBuffs("INSTANCE_EXIT")
         else 
@@ -270,7 +269,7 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
         EasyReminders:CheckBuffs("BUFF_CHANGE")
     elseif "PLAYER_REGEN_ENABLED" == event then
         EasyReminders:CheckBuffs("COMBAT_EXIT")
-    elseif "ZONE_CHANGED" == event or "ZONE_CHANGED_INDOORS" == event or "ZONE_CHANGED_NEW_AREA" == event 
+    elseif "ZONE_CHANGED_NEW_AREA" == event 
         or "PLAYER_ENTERING_BATTLEGROUND" == event then
         local newInInstance = _G.IsInInstance()
         local _, instanceType = _G.GetInstanceInfo()
@@ -285,6 +284,10 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
             EasyReminders:CheckBuffs("ZONE_CHANGE")
         end
         inInstance = newInInstance
+        EasyReminders:Print("Delayed Timer")
+        C_Timer.NewTimer(2, function()
+            EasyReminders.MiscCheck:CheckSpecialization(false)
+        end)
     elseif "CHALLENGE_MODE_COMPLETED" == event then
         EasyReminders.MiscCheck:CheckReroll()
     end

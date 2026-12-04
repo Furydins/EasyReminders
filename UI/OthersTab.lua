@@ -30,16 +30,21 @@ function OthersTab:Create(mainFrame, container)
   titleContainer:AddChild(rerollKey)
 
   local seperator2 = EasyReminders.AceGUI:Create("Heading")
-  seperator2:SetText(L["Specialization Reminders"])
+  seperator2:SetText(L["Specialization Reminder"])
   seperator2:SetFullWidth(true)
   titleContainer:AddChild(seperator2)
 
   local numSpecs = _G.GetNumSpecializations()
   local specList = {}
+  local specOrder = {}
+  specList[L["None"]] = L["None"]
+  table.insert(specOrder, L["None"])
   for i = 1, numSpecs do 
     local _, specName = _G.GetSpecializationInfo(i)
     specList[specName] = specName
+    table.insert(specOrder, specName)
   end
+  
 
   local locations = {
     [1] = L["Outside"],
@@ -57,16 +62,13 @@ function OthersTab:Create(mainFrame, container)
 
      local specDropdown = EasyReminders.AceGUI:Create("Dropdown")
       specDropdown:SetWidth(150)
-      specDropdown:SetList(specList)
-      specDropdown:SetMultiselect(true)
-      for key, value in pairs(specList) do 
-        EasyReminders.charDB.specs[key] = EasyReminders.charDB.specs[key] or {}
-        EasyReminders.charDB.specs[key].locations = EasyReminders.charDB.specs[key].locations or {}
-        specDropdown:SetItemValue(value, EasyReminders.charDB.specs[key].locations[locations[i]] or false)
-      end
+      specDropdown:SetList(specList, specOrder)
+      EasyReminders.charDB.locations[locations[i]] = EasyReminders.charDB.locations[locations[i]] or {}
+      EasyReminders.charDB.locations[locations[i]].spec = EasyReminders.charDB.locations[locations[i]].spec or L["None"]
+      specDropdown:SetValue(EasyReminders.charDB.locations[locations[i]].spec)
       titleContainer:AddChild(specDropdown)
       specDropdown:SetCallback("OnValueChanged", function(_,_,key, checked)
-        EasyReminders.charDB.specs[key].locations[locations[i]] = checked
+        EasyReminders.charDB.locations[locations[i]].spec = key
       end)
   end
 
