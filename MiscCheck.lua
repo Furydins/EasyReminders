@@ -6,17 +6,11 @@ local frame
 
 function MiscCheck:CheckReroll()
   if EasyReminders.charDB.rerollKey and EasyReminders.RETAIL then
-    EasyReminders:Print("Checking for reroll key reminder...")
     local keyLevel =  C_MythicPlus.GetOwnedKeystoneLevel()
     local keyMap = C_MythicPlus.GetOwnedKeystoneMapID()
     local info = C_ChallengeMode.GetChallengeCompletionInfo()
 
-  EasyReminders:Print("Key Check: keyLevel = " .. tostring(keyLevel) .. ", info.level = " .. tostring(info.level) ..
-    ", info.onTime = " .. tostring(info.onTime) .. " , keyMap = " .. tostring(keyMap))
-
    if info and info.mapChallengeModeID and info.mapChallengeModeID ~= 0  then
-      EasyReminders:Print("Key Check: keyLevel = " .. tostring(keyLevel) .. ", info.level = " .. tostring(info.level) ..
-      ", info.onTime = " .. tostring(info.onTime) .. " , keyMap = " .. tostring(keyMap))
         if keyLevel and keyLevel <= info.level and info.onTime then
             MiscCheck:ShowPopup(L["Reroll Key Reminder"], L["You have completed a Mythic+ dungeon. Remember to reroll your key!"])
         end
