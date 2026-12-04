@@ -49,7 +49,7 @@ function EasyReminders:OnInitialize()
     EasyReminders.charDB.buff = EasyReminders.charDB.buff or {}
     EasyReminders.charDB.holiday = EasyReminders.charDB.holiday or {}
     EasyReminders.charDB.group = EasyReminders.charDB.group or {}
-     EasyReminders.charDB.groupShown = EasyReminders.charDB.groupShown or {}
+    EasyReminders.charDB.groupShown = EasyReminders.charDB.groupShown or {}
     EasyReminders.charDB.gear = EasyReminders.charDB.gear or {}
     EasyReminders.charDB.gearConsumables = EasyReminders.charDB.gearConsumables or {}
     EasyReminders.charDB.gearImbues = EasyReminders.charDB.gearImbues or {}
@@ -75,6 +75,8 @@ function EasyReminders:OnInitialize()
     EasyReminders.charDB.shoppingNotifications = EasyReminders.charDB.shoppingNotifications or {["LOGIN"] = false, ["INSTANCE_EXIT"] = false, ["ON_USE"] = true, ["NEAR_AH"] = false}
 
     EasyReminders.charDB.rerollKey = EasyReminders.charDB.rerollKey or false
+
+     EasyReminders.charDB.specs = EasyReminders.charDB.specs or {}
 
 
     if EasyReminders.globalDB.enabled == nil then
