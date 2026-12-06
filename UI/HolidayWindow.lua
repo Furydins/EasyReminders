@@ -405,6 +405,12 @@ local function canShow(holidayData)
     end
 end
 
+local function getDateTime()
+
+    local d = C_DateAndTime.GetCurrentCalendarTime() --  "%Y-%m-%d %H:%M:%S"
+    return format("%04d-%02d-%02d %02d:%02d:%02d", d.year, d.month, d.monthDay, d.hour, d.minute, 0)
+end
+
 function HolidayWindow:UpdateNotifications()
     if not _G.InCombatLockdown() and not C_ChallengeMode.IsChallengeModeActive() 
       and not C_PvP.IsMatchActive() and not (C_Secrets and C_Secrets.ShouldAurasBeSecret()) then
@@ -461,7 +467,7 @@ function HolidayWindow:UpdateNotifications()
                 dismissButton:SetCallback("OnClick", function(widget)
                     if data.calendarType == "HOLIDAY" then
                         EasyReminders.charDB.holiday[data.holidayIndex] = EasyReminders.charDB.holiday[data.holidayIndex] or {}
-                        EasyReminders.charDB.holiday[data.holidayIndex].dismissDate = _G.date(DATE_FORMAT)
+                        EasyReminders.charDB.holiday[data.holidayIndex].dismissDate = getDateTime()
                     else 
                         GroupEventShown(data)
                     end
@@ -484,7 +490,7 @@ function HolidayWindow:DismissAll(currentHolidays)
     for i, data in pairs(currentHolidays) do
         if data.calendarType == "HOLIDAY" then
             EasyReminders.charDB.holiday[data.holidayIndex] = EasyReminders.charDB.holiday[data.holidayIndex] or {}
-            EasyReminders.charDB.holiday[data.holidayIndex].dismissDate = _G.date(DATE_FORMAT)
+            EasyReminders.charDB.holiday[data.holidayIndex].dismissDate = getDateTime()
         else
             GroupEventShown(data)
         end
