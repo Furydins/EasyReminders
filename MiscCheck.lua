@@ -23,7 +23,6 @@ end
 
 function MiscCheck:CheckSpecialization(supressPopup)
   if EasyReminders.RETAIL then
-    EasyReminders:Print("Checking Specialization")
     local _, instanceType, difficultyID, _, _, _, _, _, _, mapID = _G.GetInstanceInfo()
     local _, _, isHeroic, isChallengeMode, displayHeroic, displayMythic, _, isLFR, _, _ = _G.GetDifficultyInfo(difficultyID)
 
@@ -65,9 +64,6 @@ function MiscCheck:CheckSpecialization(supressPopup)
     else
       location = L["Outside"]
     end
-
-    EasyReminders:Print("instanceType: " .. instanceType .. " difficultyID: " .. difficultyID .. " mapID: " .. (mapID or "nil") .. " isHeroic: " .. tostring(isHeroic) .. " isChallengeMode: " .. tostring(isChallengeMode) .. " displayHeroic: " .. tostring(displayHeroic) .. " displayMythic: " .. tostring(displayMythic) .. " isLFR: " .. tostring(isLFR))
-    EasyReminders:Print("Location: " .. location .. " Previous Location: " .. (previousLocation or "nil"))
 
     local specID = _G.GetSpecialization()
     local _, specName = _G.GetSpecializationInfo(specID)

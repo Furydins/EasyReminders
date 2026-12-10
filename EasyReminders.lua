@@ -284,7 +284,6 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
             EasyReminders:CheckBuffs("ZONE_CHANGE")
         end
         inInstance = newInInstance
-        EasyReminders:Print("Delayed Timer")
         C_Timer.NewTimer(2, function()
             EasyReminders.MiscCheck:CheckSpecialization(false)
         end)
