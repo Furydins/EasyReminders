@@ -16,8 +16,6 @@ EasyReminders.Data.Consumables = {
     [243191] = {["itemID"] = 243191,  ["buffID"] = 1234969, ["expansion"] = EasyReminders.Data.Expansions.TWW},  -- Ethereal Augment Rune
     [224572] = {["itemID"] = 224572,  ["buffID"] = 453250, ["expansion"] = EasyReminders.Data.Expansions.TWW},  -- Crystallized Augment Rune
 
-
-
     -- Midnight Flasks
     [241325] = {["itemID"] = 241325, ["otherIds"] = {241324, 245930, 245931}, ["buffID"] = 1235110, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Flask of the Blood Knights,
     [241323] = {["itemID"] = 241323, ["otherIds"] = {241322, 245932, 245933}, ["buffID"] = 1235108, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Flask of the Magisters,
@@ -27,6 +25,7 @@ EasyReminders.Data.Consumables = {
 
     -- Midnight Runes
     [259085] = {["itemID"] = 259085, ["buffID"] = 1264426, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Void-Touched Augment Rune,
+    [289753] = {["itemID"] = 289753, ["buffID"] = 1330530, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Radiant Augment Rune,
 
     -- Midnight Phials
 
