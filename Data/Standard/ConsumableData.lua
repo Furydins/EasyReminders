@@ -25,7 +25,7 @@ EasyReminders.Data.Consumables = {
 
     -- Midnight Runes
     [259085] = {["itemID"] = 259085, ["buffID"] = 1264426, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Void-Touched Augment Rune,
-    [289753] = {["itemID"] = 289753, ["buffID"] = 1330530, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Radiant Augment Rune,
+    -- [289753] = {["itemID"] = 289753, ["buffID"] = 1330530, ["expansion"] = EasyReminders.Data.Expansions.MIDNIGHT},  -- Radiant Augment Rune,
 
     -- Midnight Phials
 
