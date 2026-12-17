@@ -136,52 +136,72 @@ function GearTab:RebuildScrollBox()
       local _, itemIcon, _ = C_PaperDollInfo.GetInventorySlotInfo(data.slotNameID)
       --local itemIcon = C_Item.GetItemIcon({equipmentSlotIndex = data.slotID})
 
-      local slotName = EasyReminders.AceGUI:Create("Label")
-      slotName:SetText(data.slotName)
-      slotName:SetFont(EasyReminders.Font, 12, "")
-      slotName:SetWidth(440)
-      slotName:SetImage(itemIcon)
-      slotName:SetImageSize(16,16)
-      scrollBox:AddChild(slotName)
-
-      local activeDropdown = EasyReminders.AceGUI:Create("Dropdown")
-      activeDropdown:SetWidth(150)
-      if EasyReminders.RETAIL then
-        activeDropdown:SetList({
-          ["Enchant"] = L["Enchant"],
-          ["Gem"] = L["Gem"],
-          ["Consumable"] = L["Consumable"],
-        })
-      else
-        activeDropdown:SetList({
-          ["Enchant"] = L["Enchant"],
-          ["Consumable"] = L["Consumable"],
-        })
-      end
-
-      EasyReminders.charDB.gear[data.slotID] = EasyReminders.charDB.gear[data.slotID] or {}
-      activeDropdown:SetMultiselect(true)
-      activeDropdown:SetItemDisabled("Enchant", not data.enchantable)
-      activeDropdown:SetItemValue("Enchant", EasyReminders.charDB.gear[data.slotID].enchant or false)
-      if EasyReminders.RETAIL then
-        activeDropdown:SetItemDisabled("Gem", not data.gemable)
-        activeDropdown:SetItemValue("Gem", EasyReminders.charDB.gear[data.slotID].gem or false)
-      end
-      activeDropdown:SetItemDisabled("Consumable", not data.consumable)
-
-      activeDropdown:SetItemValue("Consumable", EasyReminders.charDB.gear[data.slotID].consumable or false)
-      scrollBox:AddChild(activeDropdown)
-      activeDropdown:SetCallback("OnValueChanged", function(_,_,key, checked)
-        if "Enchant" == key then
-          EasyReminders.charDB.gear[data.slotID].enchant = checked
-        elseif "Gem" == key then
-          EasyReminders.charDB.gear[data.slotID].gem = checked
-        elseif "Consumable" == key then
-          EasyReminders.charDB.gear[data.slotID].consumable = checked
+      local slotDisplayName = nil
+      if data.isProfession then
+        local prof1, prof2, archaeology, fishing, cooking = _G.GetProfessions()
+        local index
+        if data.slotID == 20 then
+          index = prof1
+        elseif data.slotID == 23 then
+          index = prof2
+        elseif data.slotID == 28 then
+          index = fishing
         end
-        EasyReminders:CheckBuffs("REFRESH")
-      end)
+        if index then
+          slotDisplayName = _G.GetProfessionInfo(index)
+        end
+      else
+        slotDisplayName = data.slotName
+      end
 
+      if slotDisplayName then
+        local slotName = EasyReminders.AceGUI:Create("Label")
+        slotName:SetText(slotDisplayName)
+        slotName:SetFont(EasyReminders.Font, 12, "")
+        slotName:SetWidth(440)
+        slotName:SetImage(itemIcon)
+        slotName:SetImageSize(16,16)
+        scrollBox:AddChild(slotName)
+
+        local activeDropdown = EasyReminders.AceGUI:Create("Dropdown")
+        activeDropdown:SetWidth(150)
+        if EasyReminders.RETAIL then
+          activeDropdown:SetList({
+            ["Enchant"] = L["Enchant"],
+            ["Gem"] = L["Gem"],
+            ["Consumable"] = L["Consumable"],
+          })
+        else
+          activeDropdown:SetList({
+            ["Enchant"] = L["Enchant"],
+            ["Consumable"] = L["Consumable"],
+          })
+        end
+
+        EasyReminders.charDB.gear[data.slotID] = EasyReminders.charDB.gear[data.slotID] or {}
+        activeDropdown:SetMultiselect(true)
+        activeDropdown:SetItemDisabled("Enchant", not data.enchantable)
+        activeDropdown:SetItemValue("Enchant", EasyReminders.charDB.gear[data.slotID].enchant or false)
+        if EasyReminders.RETAIL then
+          activeDropdown:SetItemDisabled("Gem", not data.gemable)
+          activeDropdown:SetItemValue("Gem", EasyReminders.charDB.gear[data.slotID].gem or false)
+        end
+        activeDropdown:SetItemDisabled("Consumable", not data.consumable)
+
+        activeDropdown:SetItemValue("Consumable", EasyReminders.charDB.gear[data.slotID].consumable or false)
+        scrollBox:AddChild(activeDropdown)
+        activeDropdown:SetCallback("OnValueChanged", function(_,_,key, checked)
+          if "Enchant" == key then
+            EasyReminders.charDB.gear[data.slotID].enchant = checked
+          elseif "Gem" == key then
+            EasyReminders.charDB.gear[data.slotID].gem = checked
+          elseif "Consumable" == key then
+            EasyReminders.charDB.gear[data.slotID].consumable = checked
+          end
+          EasyReminders:CheckBuffs("REFRESH")
+        end)
+
+      end
     end
   end
 
