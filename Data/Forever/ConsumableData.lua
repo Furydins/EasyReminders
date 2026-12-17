@@ -97,10 +97,10 @@ EasyReminders.Data.Consumables = {
     [4421] = {["itemID"] = 4421, ["buffID"] = 8095, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Protection III
     [10305] = {["itemID"] = 10305, ["buffID"] = 12175, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Protection IV
 
-    [1181] = {["itemID"] = 1181, ["buffID"] = 8112, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit
-    [1712] = {["itemID"] = 1712, ["buffID"] = 8113, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit II
-    [4424] = {["itemID"] = 4424, ["buffID"] = 8114, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit III
-    [10306] = {["itemID"] = 10306, ["buffID"] = 12177, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit IV
+    [1181] = {["itemID"] = 1181, ["buffID"] = 8112, ["otherBuffs"] = {14752, 14818, 14819, 24841}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit
+    [1712] = {["itemID"] = 1712, ["buffID"] = 8113, ["otherBuffs"] = {14752, 14818, 14819, 24841}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit II
+    [4424] = {["itemID"] = 4424, ["buffID"] = 8114, ["otherBuffs"] = {14752, 14818, 14819, 24841}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit III
+    [10306] = {["itemID"] = 10306, ["buffID"] = 12177, ["otherBuffs"] = {14752, 14818, 14819, 24841},  ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Spirit IV
 
     [955] = {["itemID"] = 955, ["buffID"] = 8118, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Intellect
     [2290] = {["itemID"] = 2290, ["buffID"] = 8097, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Intellect II
@@ -109,10 +109,10 @@ EasyReminders.Data.Consumables = {
 
     [275069] = {["itemID"] = 275069, ["buffID"] = 1296202, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Rat Familar
 
-    [1180] = {["itemID"] = 1180, ["buffID"] = 8099, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina
-    [1711] = {["itemID"] = 1711, ["buffID"] = 8100, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina II
-    [4422] = {["itemID"] = 4422, ["buffID"] = 8101, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina III
-    [10307] = {["itemID"] = 10307, ["buffID"] = 12178, ["otherIds"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina IV
+    [1180] = {["itemID"] = 1180, ["buffID"] = 8099, ["otherBuffs"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina
+    [1711] = {["itemID"] = 1711, ["buffID"] = 8100, ["otherBuffs"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina II
+    [4422] = {["itemID"] = 4422, ["buffID"] = 8101, ["otherBuffs"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina III
+    [10307] = {["itemID"] = 10307, ["buffID"] = 12178, ["otherBuffs"] = {1243,1244,1245,2791,10937,10938}, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Stamina IV
 
     [3012] = {["itemID"] = 3012, ["buffID"] = 8115, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Agility
     [1477] = {["itemID"] = 1477, ["buffID"] = 8116, ["expansion"] = EasyReminders.Data.Expansions.FOREVER}, -- Scroll of Agility II
