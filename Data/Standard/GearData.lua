@@ -36,6 +36,10 @@ EasyReminders.Data.GearConsumables = {
 
 }
 
+EasyReminders.Data.ProfessionEquipmentConsumables = {
+    [237369] = {["itemID"] = 237369, ["slotIDs"] = {20, 23}, ["buffIDs"] = {7907, 7908}, ["otherIds"] = {237367}}, --  Refulgent Wheighstone
+}
+
 EasyReminders.Data.ClassEnchants = {
     [33757] = {["buffID"] = 5401, ["spellID"] = 33757, ["slotIDs"] = { 16 }, ["class"] = "SHAMAN"},
     [318038] =  {["buffID"] = 5400, ["spellID"] = 318038, ["slotIDs"] = { 17 }, ["class"] = "SHAMAN"},

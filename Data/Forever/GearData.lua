@@ -68,6 +68,9 @@ EasyReminders.Data.GearConsumables = {
 
 }
 
+EasyReminders.Data.ProfessionEquipmentConsumables = {
+}
+
 EasyReminders.Data.ClassEnchants = {
     -- Info from SpellItemEnchantment
     -- Rogue
