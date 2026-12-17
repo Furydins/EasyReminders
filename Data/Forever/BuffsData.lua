@@ -44,6 +44,7 @@ EasyReminders.Data.Buffs = {
     [7294] = {["buffID"] = 7294, ["class"] = "PALADIN",["additionalBuffs"] = {10298,10299,10300,10301}}, -- Retribution Aura
     [5502] = {["buffID"] = 5502, ["class"] = "PALADIN"}, -- Sense Undead
     [19876] = {["buffID"] = 19876, ["class"] = "PALADIN",["additionalBuffs"] = {19895,19896}}, -- Shadow Resistance Aura
+    [25780] = {["buffID"] = 25780, ["class"] = "PALADIN"}, -- Righteous Fury
 
     -- Priest
     [14752] = {["buffID"] = 14752, ["class"] = "PRIEST",["additionalBuffs"] = {14818,14819,27841}}, -- Divine SPirit
