@@ -369,14 +369,6 @@ function GearTab:RebuildScrollBox()
 
   end
 
-  -- Profession equipment Imbues
-  if #EasyReminders.Data.ProfessionEquipmentConsumables > 0 then
-    local seperator3 = EasyReminders.AceGUI:Create("Heading")
-    seperator3:SetText(L["Temporary Profession Tool Buffs and Consumables"])
-    seperator3:SetFullWidth(true)
-    scrollBox:AddChild(seperator3)
-  end
-  
    -- Profession weapon Enhancements like Oils and Weightstones - TODO: Make extensible
   local entries = {}
 
@@ -393,12 +385,9 @@ function GearTab:RebuildScrollBox()
       elseif slotID == 28 then
         index = fishing
       end
-      EasyReminders:Print("Prof1: " .. tostring(prof1) .. " Prof2: " .. tostring(prof2) .. " Fishing: " .. tostring(fishing) .. " Index:" .. tostring(index))
       if index then
         slotDisplayName = _G.GetProfessionInfo(index)
       end
-      EasyReminders:Print("SlotDisplayName: " .. tostring(slotDisplayName))
-
 
       if slotDisplayName then
         local keyName = slotID .. "-" .. data.itemID
@@ -428,7 +417,8 @@ function GearTab:RebuildScrollBox()
           itemName = itemName,
           itemIcon = itemIcon,
           slotName = slotName,
-          itemDisplayName = itemDisplayName
+          itemDisplayName = itemDisplayName,
+          keyName = keyName
         })
       end
 
@@ -450,6 +440,7 @@ function GearTab:RebuildScrollBox()
     local itemName = entry.itemDisplayName
     local itemIcon = entry.itemIcon
     local slotName = entry.slotName
+    local keyName = entry.keyName
 
     local itemNameLabel = EasyReminders.AceGUI:Create("Label")
     itemNameLabel:SetText(itemName or L["Loading..."])
@@ -468,22 +459,22 @@ function GearTab:RebuildScrollBox()
       ["Outside"] = L["Outside"],
     })
 
-    EasyReminders.charDB.gearConsumables[data.itemID] = EasyReminders.charDB.gearConsumables[data.itemID] or {}
+    EasyReminders.charDB.gearConsumables[keyName] = EasyReminders.charDB.gearConsumables[keyName] or {}
     activeDropdown:SetMultiselect(true)
-    activeDropdown:SetItemValue("Raid", EasyReminders.charDB.gearConsumables[data.itemID].raid or false)
-    activeDropdown:SetItemValue("Dungeon", EasyReminders.charDB.gearConsumables[data.itemID].dungeon or false)
-    activeDropdown:SetItemValue("Delve", EasyReminders.charDB.gearConsumables[data.itemID].delve or false)
-    activeDropdown:SetItemValue("Outside", EasyReminders.charDB.gearConsumables[data.itemID].outside or false)
+    activeDropdown:SetItemValue("Raid", EasyReminders.charDB.gearConsumables[keyName].raid or false)
+    activeDropdown:SetItemValue("Dungeon", EasyReminders.charDB.gearConsumables[keyName].dungeon or false)
+    activeDropdown:SetItemValue("Delve", EasyReminders.charDB.gearConsumables[keyName].delve or false)
+    activeDropdown:SetItemValue("Outside", EasyReminders.charDB.gearConsumables[keyName].outside or false)
     scrollBox:AddChild(activeDropdown)
     activeDropdown:SetCallback("OnValueChanged", function(_,_,key, checked)
       if "Raid" == key then
-        EasyReminders.charDB.gearConsumables[data.itemID].raid = checked
+        EasyReminders.charDB.gearConsumables[keyName].raid = checked
       elseif "Dungeon" == key then
-        EasyReminders.charDB.gearConsumables[data.itemID].dungeon = checked
+        EasyReminders.charDB.gearConsumables[keyName].dungeon = checked
       elseif "Delve" == key then
-        EasyReminders.charDB.gearConsumables[data.itemID].delve = checked
+        EasyReminders.charDB.gearConsumables[keyName].delve = checked
       elseif "Outside" == key then
-        EasyReminders.charDB.gearConsumables[data.itemID].outside = checked
+        EasyReminders.charDB.gearConsumables[keyName].outside = checked
       end
       EasyReminders.TemporaryEnchantCheck:BuildTrackingList()
       EasyReminders:CheckBuffs("REFRESH")

@@ -94,6 +94,43 @@ function TemporaryEnchantCheck:BuildTrackingList()
       end
     end
   end
+
+  -- Profession Equipments
+
+  for index, data in pairs(EasyReminders.Data.ProfessionEquipmentConsumables) do
+
+    local itemIDs = {}
+    if data.otherIds then
+      for k,v in pairs(data.otherIds) do
+        table.insert(itemIDs, v)
+      end
+    end
+    table.insert(itemIDs, data.itemID)
+
+    for _, slotID in ipairs(data.slotIDs) do
+      local keyName = slotID .. "-" .. data.itemID
+
+      if EasyReminders.charDB.gearConsumables[keyName] then
+          if EasyReminders.charDB.gearConsumables[keyName].outside then
+            TrackingList.outside[keyName] = { ["itemID"] = data.itemID, ["itemIDs"] = itemIDs, ["buffIDs"] = data.buffIDs, ["slotID"] = slotID }
+          end
+          if EasyReminders.charDB.gearConsumables[keyName].dungeon then
+            TrackingList.dungeon[keyName] = { ["itemID"] = data.itemID, ["itemIDs"] = itemIDs, ["buffIDs"] = data.buffIDs, ["slotID"] = slotID } 
+          end
+          if EasyReminders.charDB.gearConsumables[keyName].raid then
+            TrackingList.raid[keyName] = { ["itemID"] = data.itemID, ["itemIDs"] = itemIDs, ["buffIDs"] = data.buffIDs, ["slotID"] = slotID }
+          end
+          if EasyReminders.charDB.gearConsumables[keyName].pvp then
+            TrackingList.pvp[keyName] = { ["itemID"] = data.itemID, ["itemIDs"] = itemIDs, ["buffIDs"] = data.buffIDs, ["slotID"] = slotID }
+          end
+          if EasyReminders.charDB.gearConsumables[keyName].delve then
+            TrackingList.delve[keyName] = { ["itemID"] = data.itemID, ["itemIDs"] = itemIDs, ["buffIDs"] = data.buffIDs, ["slotID"] = slotID }
+          end
+      end
+    end
+
+  end
+
 end
 
 function TemporaryEnchantCheck:CheckEnchants(missingEnchants)
@@ -107,10 +144,7 @@ function TemporaryEnchantCheck:CheckEnchants(missingEnchants)
   if trackingList and not _G.InCombatLockdown() and not C_ChallengeMode.IsChallengeModeActive() 
       and not C_PvP.IsMatchActive() and not (C_Secrets and C_Secrets.ShouldAurasBeSecret()) then
 
-     hasMainHandEnchant, mainHandExpiration, _, mainHandEnchantID, hasOffHandEnchant, offHandExpiration, _, offHandEnchantID, _, _, _, _ = _G.GetWeaponEnchantInfo()
-
     for key, data in pairs(trackingList) do
-      local itemID = data.itemID
       if data.itemIDs then
         local hasItem = false
         local baseItemID = nil
@@ -127,35 +161,20 @@ function TemporaryEnchantCheck:CheckEnchants(missingEnchants)
             if not EasyReminders.DataCache[baseItemID] or not EasyReminders.DataCache[baseItemID][3] then
                 itemIcon = C_Item.GetItemIconByID(baseItemID)
             else
-                itemIcon = (EasyReminders.DataCache[itemID] and EasyReminders.DataCache[itemID][3]) or
-                C_Item.GetItemIconByID(itemID)
+                itemIcon = (EasyReminders.DataCache[baseItemID] and EasyReminders.DataCache[baseItemID][3]) or C_Item.GetItemIconByID(baseItemID)
             end
-            if data.slotID == 16 then
-                local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(_G.INVSLOT_MAINHAND)
-                if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not contains(data.buffIDs, mainHandEnchantID) then
-                    missingEnchants[itemID] = itemIcon
-                end
-            elseif data.slotID == 17 then
-                local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(_G.INVSLOT_OFFHAND)
-                if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not contains(data.buffIDs, offHandEnchantID) then
-                    missingEnchants[itemID] = itemIcon      
-                end
+            local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(data.slotID)
+            if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not contains(data.buffIDs, enchantInfo.enchantID) then
+                 missingEnchants[baseItemID] = itemIcon
             end
         end
       else
           local spellInfo = C_Spell.GetSpellInfo(data.spellID)
-          local spellIcon = spellInfo and spellInfo.iconID or nil
-           if data.slotID and data.slotID == 16 then          
-                local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(_G.INVSLOT_MAINHAND)
-                if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not matchBuff(mainHandEnchantID, data.buffID, data.otherIds) then
-                  missingEnchants[data.spellID] = spellIcon
-                end
-            elseif data.slotID and data.slotID == 17 then
-                local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(_G.INVSLOT_OFFHAND)
-                if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not matchBuff(offHandEnchantID, data.buffID, data.otherIds) then
-                    missingEnchants[data.spellID] = spellIcon      
-                end
-            end
+          local spellIcon = spellInfo and spellInfo.iconID or nil     
+          local enchantInfo = C_PaperDollInfo.GetTemporaryEnchantmentInfo(data.slotID)
+          if (not enchantInfo) or enchantInfo.remainingTimeMs <= (EasyReminders.charDB.gearMinTime * 60 * 1000) or not matchBuff(enchantInfo.enchantID, data.buffID, data.otherIds) then
+            missingEnchants[data.spellID] = spellIcon
+          end
       end
     end
   end
