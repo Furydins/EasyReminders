@@ -370,11 +370,13 @@ function GearTab:RebuildScrollBox()
   end
 
   -- Profession equipment Imbues
-  local seperator3 = EasyReminders.AceGUI:Create("Heading")
-  seperator3:SetText(L["Temporary Profession Tool Buffs and Consumables"])
-  seperator3:SetFullWidth(true)
-  scrollBox:AddChild(seperator3)
-
+  if #EasyReminders.Data.ProfessionEquipmentConsumables > 0 then
+    local seperator3 = EasyReminders.AceGUI:Create("Heading")
+    seperator3:SetText(L["Temporary Profession Tool Buffs and Consumables"])
+    seperator3:SetFullWidth(true)
+    scrollBox:AddChild(seperator3)
+  end
+  
    -- Profession weapon Enhancements like Oils and Weightstones - TODO: Make extensible
   local entries = {}
 
@@ -382,54 +384,53 @@ function GearTab:RebuildScrollBox()
 
     for _, slotID in ipairs(data.slotIDs) do
       local slotDisplayName = nil
-      if data.isProfession then
-        local prof1, prof2, archaeology, fishing, cooking = _G.GetProfessions()
-        local index
-        if data.slotID == 20 then
-          index = prof1
-        elseif data.slotID == 23 then
-          index = prof2
-        elseif data.slotID == 28 then
-          index = fishing
-        end
-        if index then
-          slotDisplayName = _G.GetProfessionInfo(index)
-        end
-      else
-        slotDisplayName = data.slotName
+      local prof1, prof2, archaeology, fishing, cooking = _G.GetProfessions()
+      local index
+      if slotID == 20 then
+        index = prof1
+      elseif slotID == 23 then
+        index = prof2
+      elseif slotID == 28 then
+        index = fishing
       end
+      EasyReminders:Print("Prof1: " .. tostring(prof1) .. " Prof2: " .. tostring(prof2) .. " Fishing: " .. tostring(fishing) .. " Index:" .. tostring(index))
+      if index then
+        slotDisplayName = _G.GetProfessionInfo(index)
+      end
+      EasyReminders:Print("SlotDisplayName: " .. tostring(slotDisplayName))
+
 
       if slotDisplayName then
-        local keyName = slotID .. "-" .. data.buffID
-      end
+        local keyName = slotID .. "-" .. data.itemID
 
-      local cacheEntry = EasyReminders.DataCache[data.itemID] or {}
 
-      local itemName = cacheEntry[2] or C_Item.GetItemNameByID(data.itemID)
-      local itemIcon = cacheEntry[3] or C_Item.GetItemIconByID(data.itemID)
-     
-      -- Prime item Data
-      if data.otherIds then
-        for key, otherID in pairs(data.otherIds) do
-            if not EasyReminders.DataCache[otherID] then
-              local otherItemName = C_Item.GetItemNameByID(otherID)
-              local otherItemIcon = C_Item.GetItemIconByID(otherID)
-              local _,_,_,_,_,_,_,itemStackCount = C_Item.GetItemInfo(otherID)
-              EasyReminders.DataCache[otherID] = {otherID, otherItemName, otherItemIcon, nil, itemStackCount}
-            end
+        local cacheEntry = EasyReminders.DataCache[data.itemID] or {}
+
+        local itemName = cacheEntry[2] or C_Item.GetItemNameByID(data.itemID)
+        local itemIcon = cacheEntry[3] or C_Item.GetItemIconByID(data.itemID)
+      
+        -- Prime item Data
+        if data.otherIds then
+          for key, otherID in pairs(data.otherIds) do
+              if not EasyReminders.DataCache[otherID] then
+                local otherItemName = C_Item.GetItemNameByID(otherID)
+                local otherItemIcon = C_Item.GetItemIconByID(otherID)
+                local _,_,_,_,_,_,_,itemStackCount = C_Item.GetItemInfo(otherID)
+                EasyReminders.DataCache[otherID] = {otherID, otherItemName, otherItemIcon, nil, itemStackCount}
+              end
+          end
         end
+
+        itemDisplayName = itemName .. " (" .. slotDisplayName .. ")"
+
+        table.insert(entries, {
+          data = data,
+          itemName = itemName,
+          itemIcon = itemIcon,
+          slotName = slotName,
+          itemDisplayName = itemDisplayName
+        })
       end
-
-      itemDisplayName = itemName .. " (" .. slotDisplayName .. ")"
-
-      table.insert(entries, {
-        data = data,
-        itemName = itemName,
-        itemIcon = itemIcon,
-        slotName = slotName,
-        itemDisplayName = itemDisplayName
-      })
-
 
     end
   end
