@@ -163,9 +163,14 @@ function GearDialog:AddReminder()
   reminderData["canDelete"] = true
   reminderData["expansion"] = EasyReminders.Data.Expansions.CUSTOM
 
-  EasyReminders.globalDB.customGearConsumables[reminderData.itemID] = reminderData
-  EasyReminders.GearConsumablesCache[reminderData.itemID] = reminderData
-  EasyReminders.charDB.gearConsumables[reminderData.itemID] = nil
+  if slotID < 20 then
+    EasyReminders.globalDB.customGearConsumables[reminderData.itemID] = reminderData
+    EasyReminders.GearConsumablesCache[reminderData.itemID] = reminderData
+    EasyReminders.charDB.gearConsumables[reminderData.itemID] = nil
+  else
+    EasyReminders.globalDB.customProfessionConsumables[reminderData.itemID] = reminderData
+    EasyReminders.ProfessionConsumablesCache[reminderData.itemID] = reminderData 
+  end
 
   EasyReminders.UI.GearTab:RebuildScrollBox()
 
@@ -210,11 +215,7 @@ function GearDialog:Create(mainFrame)
     dialogFrame:AddChild(itemName)
 
     -- SLot Selector
-
-    local slot = EasyReminders.AceGUI:Create("Dropdown")
-    slot:SetWidth(150)
-    slot:SetLabel(L["Gear Slot"])
-    slot:SetList({
+    local setlist = {
         ["HEADSLOT"] =  _G.HEADSLOT,
         ["NECKSLOT"] = _G.NECKSLOT,
         ["SHOULDERSLOT"] = _G.SHOULDERSLOT,
@@ -231,9 +232,49 @@ function GearDialog:Create(mainFrame)
         ["BACKSLOT"] = _G.BACKSLOT,
         ["MAINHANDSLOT"] = _G.MAINHANDSLOT,
         ["SECONDARYHANDSLOT"] = _G.SECONDARYHANDSLOT
-    },
-    {"HEADSLOT", "NECKSLOT", "SHOULDERSLOT", "CHESTSLOT", "WAISTSLOT", "LEGSSLOT", "FEETSLOT", "WRISTSLOT", "HANDSSLOT", "FINGER0SLOT", "FINGER1SLOT", "TRINKET0SLOT", "TRINKET1SLOT", "BACKSLOT", "MAINHANDSLOT", "SECONDARYHANDSLOT"
-    })
+    }
+
+    local orderlist = {"HEADSLOT", "NECKSLOT", "SHOULDERSLOT", "CHESTSLOT", "WAISTSLOT", "LEGSSLOT", "FEETSLOT", "WRISTSLOT", "HANDSSLOT", "FINGER0SLOT", "FINGER1SLOT", "TRINKET0SLOT", "TRINKET1SLOT", "BACKSLOT", "MAINHANDSLOT", "SECONDARYHANDSLOT"}
+
+    local prof1, prof2, archaeology, fishing, cooking = _G.GetProfessions()
+
+    if prof1 then
+        local prof1Name, _, _, _, _, _, prof1ID = _G.GetProfessionInfo(prof1)
+        if prof1Name then
+          setlist["PROF0TOOLSLOT"] = prof1Name
+          table.insert(orderlist, "PROF0TOOLSLOT")
+        end
+    end
+
+    if prof2 then
+        local prof2Name, _, _, _, _, _, prof2ID = _G.GetProfessionInfo(prof2)
+        if prof2Name then
+          setlist["PROF1TOOLSLOT"] = prof2Name
+          table.insert(orderlist, "PROF1TOOLSLOT")
+        end
+    end
+
+    if fishing then
+        local name, _, _, _, _, _, id = _G.GetProfessionInfo(fishing)
+        if name then
+          setlist["FISHINGTOOLSLOT"] = name
+          table.insert(orderlist, "FISHINGTOOLSLOT")
+        end
+    end
+
+    if cooking then
+        local name, _, _, _, _, _, id = _G.GetProfessionInfo(cooking)
+        if name then
+          setlist["COOKINGTOOLSLOT"] = name
+          table.insert(orderlist, "COOKINGTOOLSLOT")
+        end
+    end
+
+
+    local slot = EasyReminders.AceGUI:Create("Dropdown")
+    slot:SetWidth(150)
+    slot:SetLabel(L["Gear Slot"])
+    slot:SetList(setlist, orderlist)
 
     slot:SetMultiselect(false)
     slot:SetItemValue(_G.HEADSLOT)

@@ -535,12 +535,19 @@ function GearTab:RemoveReminder(itemID)
   -- Confirmation Dialog
 
   EasyReminders.globalDB.customGearConsumables[itemID] = nil
+  EasyReminders.globalDB.customProfessionConsumables[itemID] = nil
   EasyReminders.charDB.gearConsumables[itemID] = nil
+  EasyReminders.charDB.professionConsumables[itemID] = nil
 
   if EasyReminders.Data.GearConsumables[itemID] then
     EasyReminders.GearConsumablesCache[itemID] = EasyReminders.Data.GearConsumables[itemID]
   else
     EasyReminders.GearConsumablesCache[itemID] = nil
+  end
+  if EasyReminders.Data.ProfessionEquipmentConsumables[itemID] then
+    EasyReminders.ProfessionConsumablesCache[itemID] = EasyReminders.Data.ProfessionEquipmentConsumables[itemID]
+  else
+    EasyReminders.ProfessionConsumablesCache[itemID] = nil
   end
 
   EasyReminders.TemporaryEnchantCheck:BuildTrackingList()

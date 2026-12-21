@@ -97,7 +97,7 @@ function TemporaryEnchantCheck:BuildTrackingList()
 
   -- Profession Equipments
 
-  for index, data in pairs(EasyReminders.Data.ProfessionEquipmentConsumables) do
+  for index, data in pairs(EasyReminders.ProfessionConsumablesCache) do
 
     local itemIDs = {}
     if data.otherIds then

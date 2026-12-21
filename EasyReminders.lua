@@ -17,6 +17,7 @@ EasyReminders.ConsumableCache = {}
 EasyReminders.FoodCache = {}
 EasyReminders.BuffCache = {}
 EasyReminders.GearConsumablesCache = {}
+EasyReminders.ProfessionConsumablesCache = {}
 
 local HolidayFrame = nil
 local ShoppingFrame = nil
@@ -84,6 +85,7 @@ function EasyReminders:OnInitialize()
     EasyReminders.globalDB.customFood = EasyReminders.globalDB.customFood or {}
     EasyReminders.globalDB.customBuffs = EasyReminders.globalDB.customBuffs or {}
     EasyReminders.globalDB.customGearConsumables = EasyReminders.globalDB.customGearConsumables or {}
+    EasyReminders.globalDB.customProfessionConsumables = EasyReminders.globalDB.customProfessionConsumables or {}
     EasyReminders.globalDB.orientation = EasyReminders.globalDB.orientation or "VERTICAL"
     if EasyReminders.globalDB.ignoreLegacyDungeons == nil then
         if EasyReminders.globalDB.ignoreLegacyInstances ~= nil then
@@ -113,7 +115,8 @@ function EasyReminders:OnInitialize()
     EasyReminders.FoodCache = EasyReminders:ConcatenateTables(EasyReminders.Data.Food, EasyReminders.globalDB.customFood)
     EasyReminders.BuffCache = EasyReminders:ConcatenateTables(EasyReminders.Data.Buffs, EasyReminders.globalDB.customBuffs)
     EasyReminders.GearConsumablesCache = EasyReminders:ConcatenateTables(EasyReminders.Data.GearConsumables, EasyReminders.globalDB.customGearConsumables)
-    
+    EasyReminders.ProfessionConsumablesCache = EasyReminders:ConcatenateTables(EasyReminders.Data.ProfessionEquipmentConsumables, EasyReminders.globalDB.customProfessionConsumables)
+
     EasyReminders:RegisterEvents()
 
     loadFrame = _G.CreateFrame("Frame")
@@ -139,6 +142,13 @@ function EasyReminders:OnInitialize()
         EasyReminders.DataCache[itemID] = {itemID, itemName, itemIcon, nil, itemStackCount}
     end
     for i, data in pairs(EasyReminders.GearConsumablesCache) do
+        local itemID = data.itemID
+        local itemName = C_Item.GetItemNameByID(itemID)
+        local itemIcon = C_Item.GetItemIconByID(itemID)
+        local _,_,_,_,_,_,_,itemStackCount = C_Item.GetItemInfo(itemID)
+        EasyReminders.DataCache[itemID] = {itemID, itemName, itemIcon, nil, itemStackCount}
+    end
+     for i, data in pairs(EasyReminders.ProfessionConsumablesCache) do
         local itemID = data.itemID
         local itemName = C_Item.GetItemNameByID(itemID)
         local itemIcon = C_Item.GetItemIconByID(itemID)
@@ -342,6 +352,11 @@ function EasyReminders:CheckBuffs(cause)
         end
     end
     for i, data in pairs(EasyReminders.GearConsumablesCache)  do
+        if not EasyReminders.DataCache[data.itemID] or not EasyReminders.DataCache[data.itemID][2] then
+            C_Item.GetItemNameByID(data.itemID)
+        end
+    end
+        for i, data in pairs(EasyReminders.ProfessionConsumablesCache)  do
         if not EasyReminders.DataCache[data.itemID] or not EasyReminders.DataCache[data.itemID][2] then
             C_Item.GetItemNameByID(data.itemID)
         end
