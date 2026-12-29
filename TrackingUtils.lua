@@ -41,6 +41,9 @@ function TrackingUtils:SelectTrackingList(outside, delve, dungeon, raid, pvp)
     if C_Loot.IsLegacyLootModeEnabled() and EasyReminders.globalDB.ignoreLegacyRaids then
       trackingList = {}
     end
+    if difficultyID == 236 or difficultyID == 241 then -- World Difficulty
+        trackingList = {}
+    end
   elseif "party" == instanceType then
      trackingList = {} 
     if EasyReminders.globalDB.minimumDungeonDifficulty == "NORMAL" then
@@ -54,6 +57,9 @@ function TrackingUtils:SelectTrackingList(outside, delve, dungeon, raid, pvp)
     end 
     if C_Loot.IsLegacyLootModeEnabled() and EasyReminders.globalDB.ignoreLegacyDungeons and (not displayMythic or not EasyReminders.TrackingUtils:IsDungeonInSeason()) then
       trackingList = {}
+    end
+    if difficultyID == 236 or difficultyID == 241 then -- World Difficulty
+        trackingList = {}
     end
   elseif "pvp" == instanceType then 
     trackingList = pvp

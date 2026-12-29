@@ -50,7 +50,7 @@ function EasyReminders:OnInitialize()
     EasyReminders.charDB.buff = EasyReminders.charDB.buff or {}
     EasyReminders.charDB.holiday = EasyReminders.charDB.holiday or {}
     EasyReminders.charDB.group = EasyReminders.charDB.group or {}
-     EasyReminders.charDB.groupShown = EasyReminders.charDB.groupShown or {}
+    EasyReminders.charDB.groupShown = EasyReminders.charDB.groupShown or {}
     EasyReminders.charDB.gear = EasyReminders.charDB.gear or {}
     EasyReminders.charDB.gearConsumables = EasyReminders.charDB.gearConsumables or {}
     EasyReminders.charDB.gearImbues = EasyReminders.charDB.gearImbues or {}
@@ -76,6 +76,8 @@ function EasyReminders:OnInitialize()
     EasyReminders.charDB.shoppingNotifications = EasyReminders.charDB.shoppingNotifications or {["LOGIN"] = false, ["INSTANCE_EXIT"] = false, ["ON_USE"] = true, ["NEAR_AH"] = false}
 
     EasyReminders.charDB.rerollKey = EasyReminders.charDB.rerollKey or false
+
+    EasyReminders.charDB.locations = EasyReminders.charDB.locations or {}
 
 
     if EasyReminders.globalDB.enabled == nil then
@@ -117,6 +119,10 @@ function EasyReminders:OnInitialize()
     EasyReminders.GearConsumablesCache = EasyReminders:ConcatenateTables(EasyReminders.Data.GearConsumables, EasyReminders.globalDB.customGearConsumables)
     EasyReminders.ProfessionConsumablesCache = EasyReminders:ConcatenateTables(EasyReminders.Data.ProfessionEquipmentConsumables, EasyReminders.globalDB.customProfessionConsumables)
 
+    if EasyReminders.Data.DatabaseVersion ~= EasyReminders.globalDB.lastDatabaseVersion then
+       EasyReminders.globalDB.lastDatabaseVersion = EasyReminders.Data.DatabaseVersion
+    end
+    
     EasyReminders:RegisterEvents()
 
     loadFrame = _G.CreateFrame("Frame")
@@ -234,8 +240,6 @@ function EasyReminders:RegisterEvents()
     f:RegisterEvent("BAG_UPDATE_DELAYED")
     f:RegisterEvent("PLAYER_ENTERING_WORLD")
     f:RegisterEvent("UNIT_AURA")
-    f:RegisterEvent("ZONE_CHANGED")
-    f:RegisterEvent("ZONE_CHANGED_INDOORS")
     f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     f:RegisterEvent("PLAYER_ENTERING_BATTLEGROUND")
     f:RegisterEvent("CHALLENGE_MODE_COMPLETED")
@@ -257,6 +261,7 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
         end
         if arg1 or arg2 then
             EasyReminders:CheckBuffs("LOGIN")
+            EasyReminders.MiscCheck:CheckSpecialization(true)
         elseif not newInInstance and inInstance then -- TODO: Exclude Garrison and hosue exits!
             EasyReminders:CheckBuffs("INSTANCE_EXIT")
         else 
@@ -278,7 +283,7 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
         EasyReminders:CheckBuffs("BUFF_CHANGE")
     elseif "PLAYER_REGEN_ENABLED" == event then
         EasyReminders:CheckBuffs("COMBAT_EXIT")
-    elseif "ZONE_CHANGED" == event or "ZONE_CHANGED_INDOORS" == event or "ZONE_CHANGED_NEW_AREA" == event 
+    elseif "ZONE_CHANGED_NEW_AREA" == event 
         or "PLAYER_ENTERING_BATTLEGROUND" == event then
         local newInInstance = _G.IsInInstance()
         local _, instanceType = _G.GetInstanceInfo()
@@ -293,6 +298,9 @@ function EasyReminders.EventHandler(self, event, arg1, arg2, arg3, arg4, ...)
             EasyReminders:CheckBuffs("ZONE_CHANGE")
         end
         inInstance = newInInstance
+        C_Timer.NewTimer(2, function()
+            EasyReminders.MiscCheck:CheckSpecialization(false)
+        end)
     elseif "CHALLENGE_MODE_COMPLETED" == event then
         EasyReminders.MiscCheck:CheckReroll()
     end
