@@ -5,3 +5,6 @@ EasyReminders.Data.Expansions.MIDNIGHT = "MIDNIGHT"
 EasyReminders.Data.Expansions.TWW = "TWW"
 EasyReminders.Data.Expansions.CUSTOM = "CUSTOM"
 EasyReminders.Data.Expansions.OTHER = "OTHER"
+
+EasyReminders.Data.DatabaseVersion = 1
+

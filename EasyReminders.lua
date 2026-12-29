@@ -115,6 +115,10 @@ function EasyReminders:OnInitialize()
     EasyReminders.FoodCache = EasyReminders:ConcatenateTables(EasyReminders.Data.Food, EasyReminders.globalDB.customFood)
     EasyReminders.BuffCache = EasyReminders:ConcatenateTables(EasyReminders.Data.Buffs, EasyReminders.globalDB.customBuffs)
     EasyReminders.GearConsumablesCache = EasyReminders:ConcatenateTables(EasyReminders.Data.GearConsumables, EasyReminders.globalDB.customGearConsumables)
+
+    if EasyReminders.Data.DatabaseVersion ~= EasyReminders.globalDB.lastDatabaseVersion then
+       EasyReminders.globalDB.lastDatabaseVersion = EasyReminders.Data.DatabaseVersion
+    end
     
     EasyReminders:RegisterEvents()
 
